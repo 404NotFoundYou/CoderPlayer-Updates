@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-23T07:11:06Z",
+  "generatedAt": "2026-12-24T08:37:54Z",
   "latest": {
-    "notes": "## What's new in CoderPlayer 0.6.30\n\n\n- 按职责拆分设置、媒体库和播放器。播放会话继续统一协调开流、换片、解码重试和资源释放。\n- 分离 115 协议模型与平台调用，将本机图库的目录分页和快照独立为纯 JVM 模块。\n- 补充滑块保存、播放记忆、手势关闭、媒体来源切换和离线许可页回归，覆盖取消重置和倍速只提交一次。\n- 数据库 schema 保持 10，Android versionCode 升至 2081。支持 Android 11+、arm64-v8a。结构变更和本地验证见 [整改报告](docs/code-structure-governance-results-2026-12-23.md)。\n\n\n## 下载与安装\n\nCoderPlayer 当前只提供 Android `arm64-v8a` 安装包：\n\n系统要求：Android 11 或更高版本。\n\n```text\nCoderPlayer-<version>-arm64-v8a.apk\n```\n\n已安装 `0.6.11` 或更新精简版的设备可以直接覆盖升级，当前源码使用 schema 10，在已有查询索引基础上新增文件名、标题和译名的子串搜索索引，保留现有影片、图库、收藏夹和播放进度。由 `0.6.10` 升级时会先补齐 schema 8 的独立图库相册记录，再建立新索引；更早精简版本的数据迁移范围以项目验证记录为准。若设备仍是重写前的旧产品数据，请先卸载旧版或清除应用数据；旧产品媒体库、凭据和设置不提供迁移。\n\n首次启动必须在 Android 系统设置中授予“所有文件访问”权限；授权后在应用内选择要扫描的视频目录，图库中另行选择相机或图片目录，也可登录 115 后选择图片目录。新增本机目录不再逐目录请求 SAF 权限。应用 ID 保持 `com.coderplayer.app`，正式签名和递增的 Android `versionCode` 可覆盖当前精简版安装。\n\n后续同一重写版的更新仍需使用相同签名证书，并递增 Android `versionCode`。当前安装包不包含其他 ABI；未在目标设备实测的 HDR、TV 焦点或第三方服务行为不属于已验证支持范围。\n\n应用只通过公开最小清单检查版本；发现新版本后打开已登录浏览器中的私有 Releases 页面，不在应用内下载或安装 APK。\n\n问题反馈：<https://github.com/404NotFoundYou/CoderPlayer/issues>\n\n\n**Full Changelog**: https://github.com/404NotFoundYou/CoderPlayer/compare/v0.6.29...v0.6.30",
-    "publishedAt": "2026-12-23T07:10:48Z",
-    "releaseUrl": "https://github.com/404NotFoundYou/CoderPlayer/releases/tag/v0.6.30",
-    "tag": "v0.6.30",
-    "version": "0.6.30"
+    "notes": "## What's new in CoderPlayer 0.6.31\n\n\n- 修复视频播完后切回桌面再返回播放器时黑屏、丢失“已看完”标记，以及点击播放卡在片尾的问题。返回时保持暂停，点击播放才从头重播。\n- 在片尾主动暂停但尚未播完时，点击播放仍从暂停位置继续。\n- 播放诊断新增来源解析、画面就绪和打开视频等阶段的耗时。MPV 视频输出组件不可用时直接提示，不再等待超时。\n- 数据库 schema 保持 10，Android versionCode 升至 2082。支持 Android 11+、arm64-v8a。\n\n\n## 下载与安装\n\nCoderPlayer 当前只提供 Android `arm64-v8a` 安装包：\n\n系统要求：Android 11 或更高版本。\n\n```text\nCoderPlayer-<version>-arm64-v8a.apk\n```\n\n已安装 `0.6.11` 或更新精简版的设备可以直接覆盖升级，当前源码使用 schema 10，在已有查询索引基础上新增文件名、标题和译名的子串搜索索引，保留现有影片、图库、收藏夹和播放进度。由 `0.6.10` 升级时会先补齐 schema 8 的独立图库相册记录，再建立新索引；更早精简版本的数据迁移范围以项目验证记录为准。若设备仍是重写前的旧产品数据，请先卸载旧版或清除应用数据；旧产品媒体库、凭据和设置不提供迁移。\n\n首次启动必须在 Android 系统设置中授予“所有文件访问”权限；授权后在应用内选择要扫描的视频目录，图库中另行选择相机或图片目录，也可登录 115 后选择图片目录。新增本机目录不再逐目录请求 SAF 权限。应用 ID 保持 `com.coderplayer.app`，正式签名和递增的 Android `versionCode` 可覆盖当前精简版安装。\n\n后续同一重写版的更新仍需使用相同签名证书，并递增 Android `versionCode`。当前安装包不包含其他 ABI；未在目标设备实测的 HDR、TV 焦点或第三方服务行为不属于已验证支持范围。\n\n应用只通过公开最小清单检查版本；发现新版本后打开已登录浏览器中的私有 Releases 页面，不在应用内下载或安装 APK。\n\n问题反馈：<https://github.com/404NotFoundYou/CoderPlayer/issues>\n\n\n**Full Changelog**: https://github.com/404NotFoundYou/CoderPlayer/compare/v0.6.30...v0.6.31",
+    "publishedAt": "2026-12-24T08:37:35Z",
+    "releaseUrl": "https://github.com/404NotFoundYou/CoderPlayer/releases/tag/v0.6.31",
+    "tag": "v0.6.31",
+    "version": "0.6.31"
   },
   "schemaVersion": 2
 }
